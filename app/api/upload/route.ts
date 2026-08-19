@@ -9,7 +9,10 @@ export async function POST(request: NextRequest) {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "A PDF file is required." }, { status: 400 });
+      return NextResponse.json(
+        { error: "A PDF file is required." },
+        { status: 400 },
+      );
     }
 
     const document = await registerPdf(file);
@@ -21,7 +24,8 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "The PDF could not be uploaded.";
+    const message =
+      error instanceof Error ? error.message : "The PDF could not be uploaded.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }

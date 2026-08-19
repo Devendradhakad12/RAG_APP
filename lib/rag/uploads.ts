@@ -13,7 +13,10 @@ const uploadedDocuments =
 globalState[uploadedDocumentsKey] = uploadedDocuments;
 
 export async function registerPdf(file: File): Promise<SampleDocument> {
-  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+  if (
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ) {
     throw new Error("Please upload a PDF file.");
   }
 

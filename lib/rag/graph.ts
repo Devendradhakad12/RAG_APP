@@ -19,14 +19,21 @@ async function getOrCreateStore(documentId: string) {
   if (existingPromise) return existingPromise;
 
   const storePromise = (async () => {
-    const document = documentId === "sample" ? null : getUploadedDocument(documentId);
+    const document =
+      documentId === "sample" ? null : getUploadedDocument(documentId);
     if (documentId !== "sample" && !document) {
-      throw new Error("The uploaded document could not be found. Please upload it again.");
+      throw new Error(
+        "The uploaded document could not be found. Please upload it again.",
+      );
     }
 
     const vectorStore = new InMemoryVectorStore();
-    const chunks = buildChunksFromDocuments(document ? [document] : sampleDocuments);
-    const chunkEmbeddings = await embedTexts(chunks.map((chunk) => chunk.content));
+    const chunks = buildChunksFromDocuments(
+      document ? [document] : sampleDocuments,
+    );
+    const chunkEmbeddings = await embedTexts(
+      chunks.map((chunk) => chunk.content),
+    );
     vectorStore.addDocuments(chunks, chunkEmbeddings);
     stores.set(documentId, vectorStore);
     return vectorStore;
