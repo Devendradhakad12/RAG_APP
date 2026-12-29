@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
         id: document.id,
         title: document.title,
         category: document.category,
+        content: document.content,
       },
     });
   } catch (error) {

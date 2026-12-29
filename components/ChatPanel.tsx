@@ -2,6 +2,7 @@
 
 import { ChangeEvent, FormEvent, useMemo, useState } from 'react';
 import { ChatMessage } from '@/components/ChatMessage';
+import type { SampleDocument } from '@/lib/rag/types';
 
 interface ChatMessageModel {
     role: 'user' | 'assistant';
@@ -15,7 +16,7 @@ const starterMessages: ChatMessageModel[] = [
     },
 ];
 
-export function ChatPanel() {
+export function ChatPanel({ onDocumentUploaded }: { onDocumentUploaded: (document: SampleDocument) => void }) {
     const [messages, setMessages] = useState<ChatMessageModel[]>(starterMessages);
     const [input, setInput] = useState('');
     const [isStreaming, setIsStreaming] = useState(false);
@@ -127,6 +128,7 @@ export function ChatPanel() {
 
             setDocumentId(payload.document.id);
             setDocumentTitle(payload.document.title);
+            onDocumentUploaded(payload.document);
             setMessages([
                 {
                     role: 'assistant',
