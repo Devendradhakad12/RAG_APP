@@ -29,11 +29,21 @@ export async function generateWithSarvam(prompt: string): Promise<string> {
     model: CHAT_MODEL,
     messages: [{ role: "user", content: prompt }],
     temperature: 0.2,
-    max_tokens: 1024,
+    reasoning_effort: "medium",
+    max_tokens: 2048,
   });
-  const choices = payload.choices as Array<{ message?: { content?: unknown } }> | undefined;
-  const content = choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("Sarvam returned no usable text.");
+  const choices = payload.choices as Array<{
+    message?: { content?: unknown; reasoning_content?: unknown };
+    finish_reason?: unknown;
+  }> | undefined;
+  const choice = choices?.[0];
+  const content = choice?.message?.content;
+  if (typeof content !== "string" || !content.trim()) {
+    const finishReason = typeof choice?.finish_reason === "string"
+      ? ` (finish reason: ${choice.finish_reason})`
+      : "";
+    throw new Error(`Sarvam returned no visible answer${finishReason}. Try again, or reduce the document context.`);
+  }
   return content.trim();
 }
 
