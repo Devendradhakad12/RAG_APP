@@ -13,7 +13,7 @@ export const sampleDocuments: SampleDocument[] = [
     title: "Building a simple RAG workflow",
     category: "AI",
     content:
-      "Retrieval-augmented generation combines vector search with a language model. The system retrieves relevant snippets from documents before asking Gemini to answer the user question with grounded context.",
+      "Retrieval-augmented generation combines vector search with a language model. The system retrieves relevant snippets from documents before asking Sarvam AI to answer the user question with grounded context.",
   },
   {
     id: "doc-3",
@@ -24,10 +24,10 @@ export const sampleDocuments: SampleDocument[] = [
   },
   {
     id: "doc-4",
-    title: "Using Gemini with TypeScript",
+    title: "Using Sarvam AI with TypeScript",
     category: "Model API",
     content:
-      "Gemini can be used from TypeScript with the Google GenAI SDK. A concise system prompt, relevant retrieved chunks, and a clear task description usually produce better answers for domain-specific questions.",
+      "Sarvam AI can be used from TypeScript through its chat and embeddings APIs. A concise system prompt, relevant retrieved chunks, and a clear task description usually produce better answers for domain-specific questions.",
   }, */
   {
     id: "doc-1",

@@ -2,7 +2,7 @@ import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
 import { buildChunksFromDocuments } from "@/lib/rag/chunking";
 import { sampleDocuments } from "@/lib/rag/documents";
 import { embedText, embedTexts } from "@/lib/rag/embeddings";
-import { generateWithGoogleLlm } from "@/lib/rag/googleApi";
+import { generateWithSarvam } from "@/lib/rag/sarvamApi";
 import { getUploadedDocument } from "@/lib/rag/uploads";
 import { InMemoryVectorStore } from "@/lib/rag/vector-store";
 
@@ -107,7 +107,7 @@ export async function getOrCreateRagWorkflow() {
 
   graph.addNode("generate", async (state: typeof RagAnnotation.State) => {
     const prompt = buildContextPrompt(state.query, state.context);
-    const answer = await generateWithGoogleLlm(prompt);
+    const answer = await generateWithSarvam(prompt);
     return { answer };
   });
 
